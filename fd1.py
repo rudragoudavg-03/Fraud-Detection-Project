@@ -82,3 +82,34 @@ print("NORMAL TRANSACTIONS:", normal_transactions)
 fraud_percentage = (fraud_transactions / total_transactions) * 100
 
 print("FRAUD PERCENTAGE:", fraud_percentage, "%")
+
+amount = 150000
+
+if amount > 50000:
+    print("SUSPICIOUS TRANSACTION")
+else:
+    print("NORMAL TRANSACTION")
+#second transaction
+transaction_id = "T002"
+amount = 25000
+location = "Belagavi"
+
+print("\nTransaction ID:", transaction_id)
+print("Amount:", amount)
+print("Location:", location)
+
+if amount > 50000:
+    print("SUSPICIOUS TRANSACTION")
+else:    print("NORMAL TRANSACTION")
+transaction_id = "T003"
+amount = 75000
+location = "Bengaluru"
+
+print("\nTransaction ID:", transaction_id)
+print("Amount:", amount)
+print("Location:", location)
+
+if amount > 50000:
+    print("SUSPICIOUS TRANSACTION")
+else:
+    print("NORMAL TRANSACTION")
