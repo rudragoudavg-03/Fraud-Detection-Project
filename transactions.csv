@@ -1,0 +1,7 @@
+transaction_id,amount,location,hour,is_fraud
+T001,500,Belagavi,10,0
+T002,80000,Bengaluru,14,0
+T003,150000,Mumbai,2,1
+T004,1200,Belagavi,11,0
+T005,95000,Pune,3,1
+T006,6500,Mysuru,16,0
