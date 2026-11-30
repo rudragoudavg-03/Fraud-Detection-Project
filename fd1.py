@@ -1,115 +1,115 @@
-print("FRAUD DETECTION SYSTEM")
-
-transaction_id = "T001"
-amount = 500
-location = "Belagavi"
-
-print("Transaction ID:", transaction_id)
-print("Amount:", amount)
-print("Location:", location)
-
-print("second transcation")
-
-transaction_id = "T002"
-amount = 80000
-location = "Bengaluru"
-
-print("Transaction ID:", transaction_id)
-print("Amount:", amount)
-print("Location:", location)
-
-print("third transaction")
-
-transaction_id = "T003"
-amount = 150000
-location = "Mumbai"
-
-print("Transaction ID:", transaction_id)
-print("Amount:", amount)
-print("Location:", location)
 
 import csv
 
-file = open("transactions.csv", "r")
+print("=" * 50)
+print("          FRAUD DETECTION SYSTEM")
+print("=" * 50)
 
-reader = csv.reader(file)
-
-for row in reader:
-    print(row)
-
-file.close()
-import csv
-
-file = open("transactions.csv", "r")
-
-reader = csv.DictReader(file)
-
-for row in reader:
-    if row["is_fraud"] == "1":
-        print("FRAUD TRANSACTION")
-        print("Transaction ID:", row["transaction_id"])
-        print("Amount:", row["amount"])
-        print("Location:", row["location"])
-
-file.close()
-
-
-import csv
+FRAUD_AMOUNT_LIMIT = 50000
+HIGH_RISK_LOCATION = "Mumbai"
 
 total_transactions = 0
 fraud_transactions = 0
 normal_transactions = 0
+suspicious_transactions = 0
+duplicate_transactions = 0
 
-file = open("transactions.csv", "r")
 
-reader = csv.DictReader(file)
+seen_transaction_ids = set()
 
-for row in reader:
+try:
+    with open("transactions.csv", "r", newline="", encoding="utf-8-sig") as file:
 
-    total_transactions = total_transactions + 1
+        reader = csv.DictReader(file)
 
-    if row["is_fraud"] == "1":
-        fraud_transactions = fraud_transactions + 1
+        required_columns = [
+            "transaction_id",
+            "amount",
+            "location",
+            "is_fraud"
+        ]
 
+        if not reader.fieldnames or not all(
+            column in reader.fieldnames for column in required_columns
+        ):
+            print("ERROR: Incorrect CSV column names.")
+
+        else:
+            print("\nTRANSACTION DETAILS")
+            print("-" * 50)
+
+            for row in reader:
+
+                transaction_id = row["transaction_id"].strip()
+                location = row["location"].strip()
+
+                try:
+                    amount = float(row["amount"])
+                except ValueError:
+                    print("Invalid amount. Skipping transaction.")
+                    continue
+
+                fraud_status = row["is_fraud"].strip()
+
+                if fraud_status not in ["0", "1"]:
+                    print("Invalid fraud status. Skipping transaction.")
+                    continue
+
+                total_transactions += 1
+
+                print("\nTransaction ID:", transaction_id)
+                print("Amount:", amount)
+                print("Location:", location)
+
+            
+                if transaction_id in seen_transaction_ids:
+                    duplicate_transactions += 1
+                    print("DUPLICATE TRANSACTION ID")
+                else:
+                    seen_transaction_ids.add(transaction_id)
+
+                
+                if fraud_status == "1":
+                    fraud_transactions += 1
+                    print("KNOWN FRAUD TRANSACTION")
+                else:
+                    normal_transactions += 1
+                    print("NORMAL TRANSACTION (DATASET LABEL)")
+
+                
+                if amount > FRAUD_AMOUNT_LIMIT or location.lower() == HIGH_RISK_LOCATION.lower():
+                    suspicious_transactions += 1
+                    print("SUSPICIOUS TRANSACTION")
+                else:
+                    print("NO SUSPICIOUS RULE TRIGGERED")
+
+    
+    print("\n" + "=" * 50)
+    print("          FRAUD ANALYSIS REPORT")
+    print("=" * 50)
+
+    print("TOTAL TRANSACTIONS:", total_transactions)
+    print("FRAUD TRANSACTIONS:", fraud_transactions)
+    print("NORMAL TRANSACTIONS:", normal_transactions)
+    print("SUSPICIOUS TRANSACTIONS:", suspicious_transactions)
+    print("DUPLICATE TRANSACTION IDs:", duplicate_transactions)
+
+    if total_transactions > 0:
+        fraud_percentage = (
+            fraud_transactions / total_transactions
+        ) * 100
+
+        print("FRAUD PERCENTAGE:", round(fraud_percentage, 2), "%")
     else:
-        normal_transactions = normal_transactions + 1
+        print("No valid transactions found.")
 
-file.close()
+    print("=" * 50)
+    print("          ANALYSIS COMPLETED")
+    print("=" * 50)
 
-print("TOTAL TRANSACTIONS:", total_transactions)
-print("FRAUD TRANSACTIONS:", fraud_transactions)
-print("NORMAL TRANSACTIONS:", normal_transactions)
-fraud_percentage = (fraud_transactions / total_transactions) * 100
+except FileNotFoundError:
+    print("ERROR: transactions.csv file not found.")
 
-print("FRAUD PERCENTAGE:", fraud_percentage, "%")
+except PermissionError:
+    print("ERROR: Permission denied.")
 
-amount = 150000
-
-if amount > 50000:
-    print("SUSPICIOUS TRANSACTION")
-else:
-    print("NORMAL TRANSACTION")
-#second transaction
-transaction_id = "T002"
-amount = 25000
-location = "Belagavi"
-
-print("\nTransaction ID:", transaction_id)
-print("Amount:", amount)
-print("Location:", location)
-
-if amount > 50000:
-    print("SUSPICIOUS TRANSACTION")
-else:    print("NORMAL TRANSACTION")
-transaction_id = "T003"
-amount = 75000
-location = "Bengaluru"
-
-print("\nTransaction ID:", transaction_id)
-print("Amount:", amount)
-print("Location:", location)
-
-if amount > 50000:
-    print("SUSPICIOUS TRANSACTION")
-else:
-    print("NORMAL TRANSACTION")
